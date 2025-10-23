@@ -1,0 +1,12 @@
+﻿@model Shoppingapp.Models.Category
+
+<form asp-action="Edit">
+    <td>
+        <input asp-for="CategoryId" readonly/>
+    </td>
+    <td>
+        <input asp-for="CategoryName" class="form-control"/>
+        <span asp-validation-for="CategoryName" class="text-danger"></span>
+    </td><td> <input type="submit" value="Modify" class="btn-primary" />
+        </td>
+</form>

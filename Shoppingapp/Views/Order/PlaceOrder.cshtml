@@ -1,0 +1,15 @@
+﻿@model Shoppingapp.Models.Order
+
+
+<div class="card">
+    <div class="title">
+        Order Placed Successfully!
+        <p>Order ID:@ViewBag.orderId</p>
+    </div>
+    <button class="btn btn-lg btn-success btn-block">
+        @Html.ActionLink("Back to Home", "Index", "Home")
+    </button>
+    <button class="btn btn-lg btn-success btn-block">
+        @Html.ActionLink("Continue Shopping", "Index", "Product")
+    </button>
+</div>

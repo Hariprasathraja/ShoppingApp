@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Shoppingapp.Models.Category>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+<div style="text-align:center;font-style:italic;color:green;">@ViewBag.msg</div>
+<div style="text-align:center;font-style:italic;color:red;">@ViewBag.error</div>
+<form method="post">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model=>model.CategoryId)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CategoryName)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    @Html.Partial("EditCategoryPartial",item)
+                <td>
+                    @Html.ActionLink("Remove","Delete","Category",new{id=item.CategoryId})
+                </td>
+                </tr>
+            }
+            <tr>
+                <td></td>
+                <td>
+                    <input name="newCategory" class="form-control" placeholder="new Category" />
+                </td>
+                <td>
+                    <input type="submit" asp-action="Create" value="Add" />
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>

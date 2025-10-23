@@ -1,0 +1,100 @@
+﻿@model IEnumerable<Shoppingapp.Models.Product>
+
+@{
+    ViewData["Title"] = "Index";
+    if (ViewBag.role == "1")
+    {
+        Layout = "AdminLayout";
+    }
+    else
+    {
+        Layout = "UserLayout";
+    }
+}
+
+<div class="form-wrapper" style="max-width:90%">
+    @if (ViewBag.role == "1")
+    {
+        <p>
+            @Html.ActionLink("Add Product","Create","Product",null,new{@class="btn"} ) 
+        </p>
+    }
+    <div style="text-align:center;font-style:italic;color:green;">@ViewBag.msg</div>
+    <div style="text-align:center;font-style:italic;color:red;">@ViewBag.error</div>
+    <form method="post" action="@Url.Action("Index","Product")" style="text-align:center">
+        <p>
+            <input type="text" name="SearchTerm" style="width:50%" />
+            <input type="submit" value="Search" />
+        </p>
+    </form>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model=>model.ProductName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ProductDescription)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.UnitPrice)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.UnitsAvailable)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count() > 0)
+            {
+                @foreach(var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem=>item.ProductName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem=>item.ProductDescription)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.UnitPrice)
+                        </td>
+                        <th>
+                            @Html.DisplayFor(modelItem => item.UnitsAvailable)
+                        </th>
+                        <td>
+                            @if (ViewBag.role == "1")
+                            {
+                                <button>@Html.ActionLink("ModifyDetails","Edit","Product",new {id=item.ProductId})</button>
+                                <span>&nbsp;&nbsp;&nabla;</span>
+                                <button>@Html.ActionLink("Remove", "Remove", "Product", new { id = item.ProductId })</button>
+                                <span>&nbsp;&nbsp;&nabla;</span>
+                            }
+                            else
+                            {
+                                <button>@Html.ActionLink("Add To Cart", "AddToCart", "Order", new { id = item.ProductId })</button>
+                                <span>&nbsp;&nbsp;&nabla;</span>
+                                <button>@Html.ActionLink("Remove", "RemoveCart", "Order", new { id = item.ProductId })</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" style="text-align:center;">
+                        <p>Search returned no results</p>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+

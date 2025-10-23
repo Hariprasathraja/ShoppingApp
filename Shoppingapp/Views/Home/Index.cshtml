@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    Layout = "_Layout";
+}<!--Intro-->
+<div class="intro">
+    <div class="row">
+        <div class="col-6" style="margin-top:100px;">
+            <img src="~/Images/shopping-cart-304843_1920.png" alt="Shopping Cart" class="img-fluid" style="max-width:400px; height:auto;" />
+        </div>
+        <div class="col-6">
+            <h1>TRY OUT NEW PRODUCTS</h1>
+            <h2>
+                Up to<br />
+                <span class="dis">
+                    30%
+                    Discount
+                </span><br />
+                Festive Season
+            </h2>
+            <h3>From 1st April to 31st April</h3>
+            @Html.ActionLink("SHOP NOW","Index","Product",null,new {@class="btn"})
+        </div>
+    </div>
+</div>
+
